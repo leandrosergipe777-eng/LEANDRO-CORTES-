@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberGold | Agendamento Premium</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-principal: #121212;
+            --bg-card: #1a1a1a;
+            --dourado: #d4af37;
+            --dourado-hover: #aa8c2c;
+            --texto-claro: #ffffff;
+            --texto-escuro: #999999;
+            --borda: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            padding-bottom: 80px; /* Espaço para o menu inferior */
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(18,18,18,1) 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--dourado);
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header h1 span {
+            color: var(--dourado);
+        }
+
+        header p {
+            font-size: 13px;
+            color: var(--texto-escuro);
+        }
+
+        /* Container Principal */
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .secao {
+            display: none;
+        }
+
+        .secao.ativa {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--texto-claro);
+            border-left: 3px solid var(--dourado);
+            padding-left: 10px;
+        }
+
+        /* Cards de Serviços */
+        .servico-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .servico-card.selecionado {
+            border-color: var(--dourado);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .servico-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .servico-info p {
+            font-size: 12px;
+            color: var(--texto-escuro);
+            margin-top: 2px;
+        }
+
+        .servico-preco {
+            color: var(--dourado);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Inputs e Formulários */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--texto-escuro);
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--dourado);
+        }
+
+        /* Grid de Horários */
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .horario-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .horario-item.selecionado {
+            background-color: var(--dourado);
+            color: black;
+            font-weight: 600;
+            border-color: var(--dourado);
+        }
+
+        /* Botão Principal */
+        .btn-principal {
+            width: 100%;
+            background-color: var(--dourado);
+            color: black;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--dourado-hover);
+        }
+
+        /* Menu de Navegação Inferior (Estilo App) */
+        nav.menu-inferior {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--borda);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 999;
+        }
+
+        .menu-item {
+            background: none;
+            border: none;
+            color: var(--texto-escuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            cursor: pointer;
+            width: 25%;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .menu-item.ativo {
+            color: var(--dourado);
+        }
+
+        /* Lista de Agendamentos (Admin/Meus) */
+        .agendamento-lista-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .agendamento-lista-card .btn-deletar {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+        }
+
+        /* Estilos do Admin */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h4 { color: var(--texto-escuro); font-size: 12px; }
+        .stat-card p { color: var(--dourado); font-size: 20px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <!-- Header da Barbearia -->
+    <header>
+        <!-- Ícone placeholder de barba de realeza -->
+        <i class="fa-solid fa-crown" style="color: var(--dourado); font-size: 32px; margin-bottom: 10px;"></i>
+        <h1>BARBER<span>GOLD</span></h1>
+        <p>Corte de realeza, atendimento premium.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- SEÇÃO 1: AGENDAMENTO (CLIENTE) -->
+        <div id="secao-agendar" class="secao ativa">
+            <h2>1. Selecione o Serviço</h2>
+            <div id="lista-servicos">
+                <!-- Inseridos via JS -->
+            </div>
+
+            <h2 style="margin-top: 25px;">2. Seus Dados e Horário</h2>
+            <div class="form-group">
+                <label>Seu Nome</label>
+                <input type="text" id="cliente-nome" placeholder="Digite seu nome completo">
+            </div>
+            
+            <div class="form-group">
+                <label>Data</label>
+                <input type="date" id="cliente-data">
+            </div>
+
+            <label>Horários Disponíveis</label>
+            <div class="horarios-grid" id="grade-horarios">
+                <div class="horario-item" onclick="selecionarHorario(this)">09:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">10:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">11:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">14:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">15:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">16:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">17:00</div>
+                <div class="horario-item" onclick="selecionarHorario(this)">18:00</div>
+            </div>
+
+            <button class="btn-principal" onclick="finalizarAgendamento()"><i class="fa-regular fa-calendar-check"></i> Confirmar Agendamento</button>
+        </div>
+
+        <!-- SEÇÃO 2: MEUS AGENDAMENTOS -->
+        <div id="secao-meus" class="secao">
+            <h2>Seus Agendamentos Marcardos</h2>
+            <div id="meus-agendamentos-lista">
+                <!-- Inseridos via JS -->
+            </div>
+        </div>
+
+        <!-- SEÇÃO 3: CONTROLE / ADMIN (Editável) -->
+        <div id="secao-admin" class="secao">
+            <h2>Painel de Controle</h2>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h4>Agendamentos</h4>
+                    <p id="stat-qtd">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Faturamento Previsto</h4>
+                    <p id="stat-faturamento">R$ 0,00</p>
+                </div>
+            </div>
+
+            <h2>Gerenciar Serviços</h2>
+            <div class="form-group">
+                <input type="text" id="novo-servico-nome" placeholder="Nome do Serviço (Ex: Sobrancelha)">
+            </div>
+            <div class="form-group">
+                <input type="number" id="novo-servico-preco" placeholder="Preço (Ex: 15)">
+            </div>
+            <button class="btn-principal" style="margin-top:0; margin-bottom: 20px;" onclick="adicionarServico()"><i class="fa-solid fa-plus"></i> Adicionar Serviço</button>
+
+            <h2>Todos os Agendamentos do Sistema</h2>
+            <div id="admin-agendamentos-lista"></div>
+        </div>
+
+    </div>
+
+    <!-- Navegação Estilo Aplicativo Mobile -->
+    <nav class="menu-inferior">
+        <button class="menu-item ativo" onclick="navegar('secao-agendar', this)">
+            <i class="fa-solid fa-scissors"></i>
+            Agendar
+        </button>
+        <button class="menu-item" onclick="navegar('secao-meus', this)">
+            <i class="fa-solid fa-calendar-days"></i>
+            Meus Cortes
+        </button>
+        <button class="menu-item" onclick="navegar('secao-admin', this)">
+            <i class="fa-solid fa-sliders"></i>
+            Admin
+        </button>
+    </nav>
+
+    <!-- Lógica em Javascript para controle total -->
+    <script>
+        // Banco de dados em memória local (Local Storage) para não perder as edições ao atualizar
+        let servicos = JSON.parse(localStorage.getItem('barber_servicos')) || [
+            { id: 1, nome: "Corte Cabelo Masculino", tempo: "30 min", preco: 45 },
+            { id: 2, nome: "Barba Premium (Toalha Quente)", tempo: "30 min", preco: 35 },
+            { id: 3, nome: "Combo: Cabelo + Barba", tempo: "60 min", preco: 70 }
+        ];
+
+        let agendamentos = JSON.parse(localStorage.getItem('barber_agendamentos')) || [];
+
+        let servicoSelecionadoId = null;
+        let horarioSelecionado = null;
+
+        // Inicialização do App
+        function init() {
+            renderizarServicos();
+            renderizarAgendamentos();
+            atualizarDashboard();
+            
+            // Coloca a data de hoje por padrão no input date
+            document.getElementById('cliente-data').valueAsDate = new Date();
+        }
+
+        // Renderizar Lista de Serviços
+        function renderizarServicos() {
+            const container = document.getElementById('lista-servicos');
+            container.innerHTML = '';
+            
+            servicos.forEach(servico => {
+                const card = document.createElement('div');
+                card.className = `servico-card ${servicoSelecionadoId === servico.id ? 'selecionado' : ''}`;
+                card.onclick = () => selecionarServico(servico.id, card);
+                
+                card.innerHTML = `
+                    <div class="servico-info">
+                        <h3>${servico.nome}</h3>
+                        <p><i class="fa-regular fa-clock"></i> ${servico.tempo}</p>
+                    </div>
+                    <div class="servico-preco">R$ ${servico.preco.toFixed(2)}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Seleção de Serviços e Horários
+        function selecionarServico(id, elemento) {
+            servicoSelecionadoId = id;
+            document.querySelectorAll('.servico-card').forEach(c => c.classList.remove('selecionado'));
+            elemento.classList.add('selecionado');
+        }
+
+        function selecionarHorario(elemento) {
+            horarioSelecionado = elemento.innerText;
+            document.querySelectorAll('.horario-item').forEach(h => h.classList.remove('selecionado'));
+            elemento.classList.add('selecionado');
+        }
+
+        // Criar Agendamento
+        function finalizarAgendamento() {
+            const nome = document.getElementById('cliente-nome').value;
+            const data = document.getElementById('cliente-data').value;
+            const servico = servicos.find(s => s.id === servicoSelecionadoId);
+
+            if (!servico) return alert('Por favor, selecione um serviço!');
+            if (!nome.trim()) return alert('Por favor, digite seu nome!');
+            if (!data) return alert('Por favor, selecione uma data!');
+            if (!horarioSelecionado) return alert('Por favor, escolha um horário!');
+
+            const novoAgendamento = {
+                id: Date.now(),
+                cliente: nome,
+                data: data.split('-').reverse().join('/'),
+                horario: horarioSelecionado,
+                servicoNome: servico.nome,
+                preco: servico.preco
+            };
+
+            agendamentos.push(novoAgendamento);
+            salvarDados();
+            
+            alert(`Sucesso! Horário agendado para ${novoAgendamento.data} às ${novoAgendamento.horario}.`);
+            
+            // Limpa form
+            document.getElementById('cliente-nome').value = '';
+            horarioSelecionado = null;
+            document.querySelectorAll('.horario-item').forEach(h => h.classList.remove('selecionado'));
+
+            renderizarAgendamentos();
+            atualizarDashboard();
+        }
+
+        // Deletar Agendamento
+        function deletarAgendamento(id) {
+            if(confirm("Tem certeza que deseja cancelar este agendamento?")) {
+                agendamentos = agendamentos.filter(a => a.id !== id);
+                salvarDados();
+                renderizarAgendamentos();
+                atualizarDashboard();
+            }
+        }
+
+        // Adicionar novo serviço customizado pelo Admin
+        function adicionarServico() {
+            const nome = document.getElementById('novo-servico-nome').value;
+            const preco = parseFloat(document.getElementById('novo-servico-preco').value);
+
+            if (!nome || !preco) return alert("Preencha os dados do novo serviço!");
+
+            const novo = {
+                id: Date.now(),
+                nome: nome,
+                tempo: "45 min",
+                preco: preco
+            };
+
+            servicos.push(novo);
+            salvarDados();
+            renderizarServicos();
+            
+            document.getElementById('novo-servico-nome').value = '';
+            document.getElementById('novo-servico-preco').value = '';
+            alert("Serviço adicionado com sucesso!");
+        }
+
+        // Renderizar Listas de Agendamentos (Admin e Cliente)
+        function renderizarAgendamentos() {
+            const listaCliente = document.getElementById('meus-agendamentos-lista');
+            const listaAdmin = document.getElementById('admin-agendamentos-lista');
+            
+            listaCliente.innerHTML = '';
+            listaAdmin.innerHTML = '';
+
+            if(agendamentos.length === 0) {
+                listaCliente.innerHTML = `<p style="color:var(--texto-escuro); text-align:center;">Nenhum agendamento marcado.</p>`;
+                listaAdmin.innerHTML = `<p style="color:var(--texto-escuro); text-align:center;">Nenhum cliente agendado.</p>`;
+                return;
+            }
+
+            agendamentos.forEach(ag => {
+                const htmlCard = `
+                    <div class="agendamento-lista-card">
+                        <strong style="color: var(--dourado);">${ag.servicoNome}</strong>
+                        <p style="font-size:14px; margin-top:5px;"><i class="fa-regular fa-user"></i> Cliente: ${ag.cliente}</p>
+                        <p style="font-size:13px; color: var(--texto-escuro);"><i class="fa-regular fa-clock"></i> ${ag.data} às ${ag.horario}</p>
+                        <button class="btn-deletar" onclick="deletarAgendamento(${ag.id})"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                listaCliente.innerHTML += htmlCard;
+                listaAdmin.innerHTML += htmlCard;
+            });
+        }
+
+        // Atualizar painel de faturamento/números do Admin
+        function atualizarDashboard() {
+            document.getElementById('stat-qtd').innerText = agendamentos.length;
+            const total = agendamentos.reduce((acc, curr) => acc + curr.preco, 0);
+            document.getElementById('stat-faturamento').innerText = `R$ ${total.toFixed(2)}`;
+        }
+
+        // Salvar tudo no navegador para não perder nada ao atualizar a página
+        function salvarDados() {
+            localStorage.setItem('barber_servicos', JSON.stringify(servicos));
+            localStorage.setItem('barber_agendamentos', JSON.stringify(agendamentos));
+        }
+
+        // Navegação de Abas Inferiores
+        function navegar(idSecao, elementoBotao) {
+            document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+            document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('ativo'));
+            
+            document.getElementById(idSecao).classList.add('ativa');
+            elementoBotao.classList.add('ativo');
+        }
+
+        // Iniciar execução do app ao carregar
+        window.onload = init;
+    </script>
+</body>
+</html>
